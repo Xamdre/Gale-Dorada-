@@ -31,7 +31,7 @@ alter table public.order_items
   add column if not exists line_total_cop bigint;
 
 update public.order_items
-set line_total_cop = unit_price_cop * quantity
+set line_total_cop = unit_price_cop::bigint * quantity::bigint
 where line_total_cop is null;
 
 alter table public.order_items
